@@ -5,7 +5,7 @@ int isPalindrome(int *arr, int size) {
     int *left = arr;
     int *right = arr + size - 1;
 
-    while (left < right) {
+    for (; left < right; left++, right--) {
 
         if (*left != *right) {
             return 0; 
@@ -24,19 +24,24 @@ int main() {
     printf("Enter a number (max 5 digits): ");
     scanf("%d", &num);
 
+	 if (num > 99999 || num < -99999) {
+        printf("Error: Number cannot be more than 5 digits!\n");
+        return 1; 
+    }
+    
     int arr[5];
     int n = 0;
 
-    while (num > 0 && n < 5) {
+    for (; num > 0 && n < 5; n++) {
         arr[n] = num % 10; 
         num = num / 10;   
         n++;
     }
 
     if (isPalindrome(arr, n)) {
-        printf("    PALINDROME\n");
+        printf("\nPALINDROME");
     } else {
-        printf("    NOT PALINROME\n");
+        printf("\nNOT PALINDROME\n");
     }
 
     return 0;
